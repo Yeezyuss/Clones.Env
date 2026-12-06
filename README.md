@@ -1,6 +1,12 @@
 # Clones.Env
 Essential Clone Enviornment, For training Large number of Clones Fleet ;)
 
+<img width="1500" height="988" alt="71nqRdYrCeL _AC_SL1500_ jpg" src="https://github.com/user-attachments/assets/46bd6b5d-3027-4e5f-a7a1-6716c63e2a25" />
+
+
+
+
+
 <div align="center">
 
 ```
@@ -103,6 +109,17 @@ Training one robot is a solved-ish problem; training **a fleet whose members sha
                                     │ updated weights
                                     └──────► back to Fleet Controller
 ```
+
+# Clone ProtoForm SnapShots
+
+<img width="736" height="920" alt="Augmentation Digest EP-2 Empower Your Potential_ The Next Step in Human Evolution - - - #cybernetic #cybernetic #augmentation #cyborg #cyberpunk #cyberart #cybertribe" src="https://github.com/user-attachments/assets/b110779a-0cb3-440d-984a-26caa286dc41" />
+
+
+
+<img width="736" height="736" alt="Potassium Stuff" src="https://github.com/user-attachments/assets/1396fa05-8983-4b31-82fa-2f7858d23090" />
+
+
+
 
 ### 🔄 Training Loop
 
@@ -275,6 +292,11 @@ fleet.evolve(top_k=0.25, mutation=0.1)   # fork the best, retire the rest
 
 ---
 
+# Experiments & Human Loop Training
+
+<img width="480" height="360" alt="WhatsApp Image 2026-11-26 at 3 14 47 PM" src="https://github.com/user-attachments/assets/f0a3aec4-d941-4e9f-8211-5a08d585c095" />
+
+
 ## 🗺️ Roadmap
 
 - [x] 🦾 Single clone arm model (from Clone Robotics)
@@ -420,6 +442,13 @@ fuse_dep: 0 # This parameter specifies whether to fuse depth measurements when u
 max_depth_to_fuse: 5.0 # This parameter specifies the maximum depth for depth measurement fusion in the backend of D2SLAM.
 min_depth_to_fuse: 0.3 # This parameter specifies the minimum depth for depth measurement fusion in the backend of D2SLAM.
 
+# Optimization & Formations of ProtoClone
+
+<img width="1280" height="720" alt="westworld_0000_Layer-3 jpg" src="https://github.com/user-attachments/assets/d631b487-cce6-4146-920b-98a2283966d2" />
+
+<img width="1280" height="716" alt="Making_a_host_The_Original" src="https://github.com/user-attachments/assets/f6b94f63-099d-4fcc-a5ae-1174f1c6f5e3" />
+
+
 #Multi-drone
 track_remote_netvlad_thres: 0.8 # This parameter specifies the NetVLAD threshold for invoking remote feature tracking in multi-drone environments.
 
@@ -481,6 +510,14 @@ gyr_n: 0.05         # gyroscope measurement noise standard deviation.     #0.05 
 acc_w: 0.002         # accelerometer bias random work noise standard deviation.  #0.002
 gyr_w: 0.0004       # gyroscope bias random work noise standard deviation.     #4.0e-5
 g_norm: 9.805         # gravity magnitude
+
+# CyberNet & Training of Clones
+
+<img width="800" height="400" alt="david-desplat-westworld-fanart2020low jpg" src="https://github.com/user-attachments/assets/61178876-bbea-499f-b4df-52c6892f7037" />
+
+
+<img width="970" height="647" alt="45e554cb57fef5b0ad857d5d61f1ca78b8b69ac178ee1543eb77a29ec7abdd072f91c3e1f82830ee13016586071318cc jpg" src="https://github.com/user-attachments/assets/d71ac0a6-07ac-4f43-acef-af4a110845a9" />
+
 
 #Loop Closure Detection
 loop_detection_netvlad_thres: 0.8 # NetVlad threshold for invoking loop clousre detection
