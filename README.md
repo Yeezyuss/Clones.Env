@@ -349,6 +349,13 @@ Released under the **MIT License**. See `LICENSE`.
 
 </div>
 
+# Optimization & Formations of Proto Clone
+
+<img width="1280" height="720" alt="westworld_0000_Layer-3 jpg" src="https://github.com/user-attachments/assets/aa6b794e-0e45-4df2-b12d-45a4d0f20d0b" />
+
+
+<img width="1280" height="716" alt="Making_a_host_The_Original" src="https://github.com/user-attachments/assets/0e0889a7-4828-4d6d-878a-4efcf4b96aa3" />
+
 
 
 Our pre-print paper is currently available at [IEEE TRO](https://ieeexplore.ieee.org/document/10582478)
@@ -548,6 +555,16 @@ print_network_status: 0
 debug_write_margin_matrix: 0
 show_track_id: 0
 ```
+
+
+# CyberNet & Training Of Clones
+
+<img width="800" height="400" alt="david-desplat-westworld-fanart2020low jpg" src="https://github.com/user-attachments/assets/26b66181-7bc6-430b-92b4-1d8661558dcc" />
+
+
+<img width="970" height="647" alt="45e554cb57fef5b0ad857d5d61f1ca78b8b69ac178ee1543eb77a29ec7abdd072f91c3e1f82830ee13016586071318cc jpg" src="https://github.com/user-attachments/assets/5df2b387-0540-4f66-b433-f4da9c2061aa" />
+
+
 
 ## Evalution on single PC for multi-robot datasets
 To evaluate multir-robot datasets on single PC, using our open-source tool at [sync_bag_player](https://github.com/HKUST-Swarm/sync_bag_player). 
