@@ -1,0 +1,21 @@
+ CLONES.ENV :: TRAINING PIPELINE
+
+   [1.SETUP]--->[2.HEALTH CHECK]--->[3.SPAWN FLEET]
+        |                                  |
+        |                                  v
+        |                        [4.TRAIN IN PARALLEL]
+        |                                  |
+        |                                  v
+        |                        [5.MONITOR + AUTO-RESTART]
+        |                                  |
+        |                                  v
+        |                        [6.EVALUATE + CHECKPOINT]
+        |                                  |
+        +<------------[7.CLEAN / ROTATE LOGS]<---+
+
+   Scripts:   01      02       03       04       05       06
+   Order  :  Setup -> Health -> Fleet -> Train -> Watch -> Clean
+
+   Progress bar style used by the monitor:
+   clone_07  [##########----------]  50%  step 5000/10000
+   clone_08  [################----]  80%  step 8000/10000

@@ -1,0 +1,14 @@
+ CLONES.ENV :: CLONE UNIT HEAD
+
+             _____
+          .-'     '-.
+         /  _     _  \
+        |  (O)   (O)  |      sensors: camera x2
+        |      ^      |                imu, mic
+        |   .-----.   |
+         \  | === |  /       status: [ ONLINE ]
+          '-.'-----'.-'      id    : CLN-0001
+        ___|  | |  |___
+       |   '--' '--'   |
+       |  [ TORSO ]    |
+       |_______________|

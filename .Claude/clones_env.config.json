@@ -1,0 +1,10 @@
+{
+  "project": "Clones.Env",
+  "fleet_size": 24,
+  "max_parallel": 4,
+  "max_steps": 10000,
+  "learning_rate": 0.0003,
+  "task": "arm_reach_grasp",
+  "simulator": "mujoco",
+  "log_retention_days": 7
+}

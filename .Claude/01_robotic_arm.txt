@@ -1,0 +1,28 @@
+        CLONES.ENV :: ROBOTIC ARM (6-DOF)
+
+                      [GRIPPER]
+                       _|  |_
+                      |_    _|
+                        |  |
+                     ===+==+===  <- wrist roll (J6)
+                        ||||
+                       [ J5 ]    <- wrist pitch
+                        ||||
+                  ______||||______
+                 /      J4        \   <- forearm roll
+                |    [FOREARM]     |
+                 \________________/
+                        ||||
+                       [ J3 ]     <- elbow
+                      //    \\
+                     //      \\
+                    //  UPPER \\
+                   //   ARM    \\
+                  //            \\
+                 [ J2 ]=========[ J2' ]   <- shoulder pitch
+                    ||        ||
+                 ___||________||___
+                |   [ J1 ]  base   |  <- shoulder yaw
+                |_______  _________|
+                 ###############################
+                 ###  FLOOR / TRAINING PLATFORM ##
