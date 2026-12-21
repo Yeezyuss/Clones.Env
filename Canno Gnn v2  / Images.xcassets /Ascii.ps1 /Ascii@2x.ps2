@@ -1,0 +1,4 @@
+.\ascii-art.ps1                  # show everything
+.\ascii-art.ps1 -Art Robot       # show one piece
+.\ascii-art.ps1 -Text "GITHUB"   # turn any text into a block banner
+.\ascii-art.ps1 -Save            # write ascii-art.txt and ASCII_ART.md
