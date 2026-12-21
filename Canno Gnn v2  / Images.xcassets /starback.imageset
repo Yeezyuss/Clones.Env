@@ -1,0 +1,177 @@
+<#
+.SYNOPSIS
+    Prints ASCII art in PowerShell and optionally saves it for GitHub.
+
+.EXAMPLE
+    .\ascii-art.ps1                      # show all art in the terminal
+    .\ascii-art.ps1 -Art Robot           # show one piece
+    .\ascii-art.ps1 -Save                # write ascii-art.txt and ASCII_ART.md
+    .\ascii-art.ps1 -Text "HELLO"        # make a simple block banner from text
+#>
+
+param(
+    [ValidateSet('All', 'Banner', 'Robot', 'Cat', 'Rocket')]
+    [string]$Art = 'All',
+
+    [string]$Text,
+
+    [switch]$Save,
+
+    [string]$OutDir = $PSScriptRoot
+)
+
+# ---------- ASCII art library (single-quoted here-strings keep every character literal) ----------
+$ArtLibrary = [ordered]@{
+
+Banner = @'
+ ____   ____    ____    ____    ____
+|  _ \ / ___|  / ___|  / ___|  / ___|
+| |_) | |  _  | |     | |     | |
+|  __/| |_| | | |___  | |___  | |___
+|_|    \____|  \____|  \____|  \____|
+
+   >>> Hello from PowerShell! <<<
+'@
+
+Robot = @'
+        ___
+       |___|
+    ___|___|___
+   |  _     _  |
+   | (o)   (o) |
+   |    ___    |
+   |   |___|   |
+   |___________|
+    /|       |\
+   /_|_______|_\
+     |  | |  |
+    _|__| |__|_
+   |___|   |___|
+'@
+
+Cat = @'
+  /\_/\
+ ( o.o )
+  > ^ <
+ /|   |\
+(_|   |_)
+'@
+
+Rocket = @'
+        /\
+       /  \
+      |    |
+      | () |
+      |    |
+     /| || |\
+    / | || | \
+   /__|_||_|__\
+      /_||_\
+       /  \
+      ( ** )
+       \**/
+        \/
+'@
+}
+
+# ---------- Simple text -> block banner ----------
+function New-TextBanner {
+    param([string]$Message)
+
+    $font = @{
+        'A'=@('  #  ',' # # ','#####','#   #','#   #')
+        'B'=@('#### ','#   #','#### ','#   #','#### ')
+        'C'=@(' ####','#    ','#    ','#    ',' ####')
+        'D'=@('#### ','#   #','#   #','#   #','#### ')
+        'E'=@('#####','#    ','#### ','#    ','#####')
+        'F'=@('#####','#    ','#### ','#    ','#    ')
+        'G'=@(' ####','#    ','#  ##','#   #',' ####')
+        'H'=@('#   #','#   #','#####','#   #','#   #')
+        'I'=@('#####','  #  ','  #  ','  #  ','#####')
+        'J'=@('#####','   # ','   # ','#  # ',' ##  ')
+        'K'=@('#   #','#  # ','###  ','#  # ','#   #')
+        'L'=@('#    ','#    ','#    ','#    ','#####')
+        'M'=@('#   #','## ##','# # #','#   #','#   #')
+        'N'=@('#   #','##  #','# # #','#  ##','#   #')
+        'O'=@(' ### ','#   #','#   #','#   #',' ### ')
+        'P'=@('#### ','#   #','#### ','#    ','#    ')
+        'Q'=@(' ### ','#   #','# # #','#  # ',' ## #')
+        'R'=@('#### ','#   #','#### ','#  # ','#   #')
+        'S'=@(' ####','#    ',' ### ','    #','#### ')
+        'T'=@('#####','  #  ','  #  ','  #  ','  #  ')
+        'U'=@('#   #','#   #','#   #','#   #',' ### ')
+        'V'=@('#   #','#   #','#   #',' # # ','  #  ')
+        'W'=@('#   #','#   #','# # #','## ##','#   #')
+        'X'=@('#   #',' # # ','  #  ',' # # ','#   #')
+        'Y'=@('#   #',' # # ','  #  ','  #  ','  #  ')
+        'Z'=@('#####','   # ','  #  ',' #   ','#####')
+        '0'=@(' ### ','#  ##','# # #','##  #',' ### ')
+        '1'=@('  #  ',' ##  ','  #  ','  #  ','#####')
+        '2'=@(' ### ','#   #','  ## ',' #   ','#####')
+        '3'=@('#### ','    #',' ### ','    #','#### ')
+        '4'=@('#   #','#   #','#####','    #','    #')
+        '5'=@('#####','#    ','#### ','    #','#### ')
+        '6'=@(' ### ','#    ','#### ','#   #',' ### ')
+        '7'=@('#####','    #','   # ','  #  ','  #  ')
+        '8'=@(' ### ','#   #',' ### ','#   #',' ### ')
+        '9'=@(' ### ','#   #',' ####','    #',' ### ')
+        ' '=@('     ','     ','     ','     ','     ')
+        '!'=@('  #  ','  #  ','  #  ','     ','  #  ')
+        '-'=@('     ','     ','#####','     ','     ')
+        '.'=@('     ','     ','     ','     ','  #  ')
+    }
+
+    $rows = @('', '', '', '', '')
+    foreach ($ch in $Message.ToUpper().ToCharArray()) {
+        $glyph = $font["$ch"]
+        if (-not $glyph) { $glyph = $font[' '] }
+        for ($i = 0; $i -lt 5; $i++) { $rows[$i] += $glyph[$i] + '  ' }
+    }
+    return ($rows -join [Environment]::NewLine)
+}
+
+# ---------- Build output ----------
+$selected = [ordered]@{}
+if ($Text) {
+    $selected['Custom Banner'] = New-TextBanner -Message $Text
+}
+elseif ($Art -eq 'All') {
+    $selected = $ArtLibrary
+}
+else {
+    $selected[$Art] = $ArtLibrary[$Art]
+}
+
+# Show in terminal
+$colors = 'Cyan', 'Green', 'Yellow', 'Magenta', 'Red'
+$i = 0
+foreach ($name in $selected.Keys) {
+    Write-Host ""
+    Write-Host "== $name ==" -ForegroundColor DarkGray
+    Write-Host $selected[$name] -ForegroundColor $colors[$i % $colors.Count]
+    $i++
+}
+
+# Save for GitHub
+if ($Save) {
+    if (-not (Test-Path $OutDir)) { New-Item -ItemType Directory -Path $OutDir | Out-Null }
+
+    $txtPath = Join-Path $OutDir 'ascii-art.txt'
+    $mdPath  = Join-Path $OutDir 'ASCII_ART.md'
+
+    $txt = ($selected.Keys | ForEach-Object { "$_`n$($selected[$_])`n" }) -join "`n"
+    $md  = "# ASCII Art`n`n"
+    foreach ($name in $selected.Keys) {
+        # Code fences keep the spacing intact on GitHub
+        $md += "## $name`n`n" + '```text' + "`n" + $selected[$name] + "`n" + '```' + "`n`n"
+    }
+
+    # UTF-8 without BOM so GitHub renders it cleanly
+    $utf8 = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText($txtPath, $txt, $utf8)
+    [System.IO.File]::WriteAllText($mdPath,  $md,  $utf8)
+
+    Write-Host ""
+    Write-Host "Saved: $txtPath" -ForegroundColor Green
+    Write-Host "Saved: $mdPath"  -ForegroundColor Green
+}
