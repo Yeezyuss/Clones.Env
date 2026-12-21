@@ -1,0 +1,167 @@
+<#
+.SYNOPSIS
+    10 small ASCII robots and drones for PowerShell and GitHub.
+
+.EXAMPLE
+    .\robots-and-drones.ps1               # show all 10
+    .\robots-and-drones.ps1 -List         # list names with numbers
+    .\robots-and-drones.ps1 -Pick 3       # show one by number
+    .\robots-and-drones.ps1 -Random       # show a random one
+    .\robots-and-drones.ps1 -Save         # write robots.txt and ROBOTS.md
+#>
+
+param(
+    [ValidateRange(1, 10)]
+    [int]$Pick,
+
+    [switch]$List,
+    [switch]$Random,
+    [switch]$Save,
+
+    [string]$OutDir = $PSScriptRoot
+)
+
+# Single-quoted here-strings keep every character literal (backslashes, $, quotes).
+$Bots = [ordered]@{
+
+'Classic Robot' = @'
+     _
+    (_)
+  .-----.
+  | o o |
+  |  _  |
+ /|_____|\
+/ | [=] | \
+  |_| |_|
+'@
+
+'Quadcopter Drone' = @'
+ (O)==(O)
+    \\//
+   [=||=]
+    //\\
+ (O)==(O)
+'@
+
+'Tiny Bot' = @'
+  ,---.
+ (o _ o)
+  |___|
+  /| |\
+ d_| |_b
+'@
+
+'Tank Bot' = @'
+       ___
+   ___/_o_\___
+  |  [=====]  |>===
+  |___________|
+ (O)(O)(O)(O)(O)
+'@
+
+'Spider Bot' = @'
+  /\   ___   /\
+ /  \_/o o\_/  \
+ \__  \_-_/  __/
+   /\_/| |\_/\
+  /  / | | \  \
+'@
+
+'Robot Arm' = @'
+        ___
+       /   \
+      | (o) |
+       \___/
+        ||
+       /  \
+      /    \
+  ___/______\___
+ |______________|
+'@
+
+'Mars Rover' = @'
+      .---.
+  ____|o o|____
+ /___ |_-_| ___\
+  |  \=====/  |
+ (O)--(O)--(O)--(O)
+'@
+
+'Hexacopter' = @'
+ (O)   (O)   (O)
+   \\   ||   //
+    \\ [==] //
+     \\ || //
+ (O)---[##]---(O)
+       ||
+      (__)
+'@
+
+'Delivery Bot' = @'
+   ____________
+  |  ________  |
+  | |  PKG   | |
+  | |________| |
+  |_____oo_____|
+   (O)      (O)
+'@
+
+'Humanoid' = @'
+     ___
+    [o_o]
+   __|=|__
+  /  |#|  \
+ d   |#|   b
+    _| |_
+   |_| |_|
+'@
+}
+
+$names  = @($Bots.Keys)
+$colors = 'Cyan', 'Green', 'Yellow', 'Magenta', 'Red', 'Blue', 'White', 'DarkCyan', 'DarkYellow', 'DarkGreen'
+
+function Show-Bot {
+    param([int]$Index)   # 0-based
+    $name = $names[$Index]
+    Write-Host ""
+    Write-Host ("#{0} {1}" -f ($Index + 1), $name) -ForegroundColor DarkGray
+    Write-Host $Bots[$name] -ForegroundColor $colors[$Index % $colors.Count]
+}
+
+# ---------- Terminal output ----------
+if ($List) {
+    for ($i = 0; $i -lt $names.Count; $i++) {
+        Write-Host ("{0,2}. {1}" -f ($i + 1), $names[$i])
+    }
+}
+elseif ($Pick)   { Show-Bot -Index ($Pick - 1) }
+elseif ($Random) { Show-Bot -Index (Get-Random -Minimum 0 -Maximum $names.Count) }
+else {
+    for ($i = 0; $i -lt $names.Count; $i++) { Show-Bot -Index $i }
+}
+
+# ---------- Save for GitHub ----------
+if ($Save) {
+    if (-not (Test-Path $OutDir)) { New-Item -ItemType Directory -Path $OutDir | Out-Null }
+
+    $txtPath = Join-Path $OutDir 'robots.txt'
+    $mdPath  = Join-Path $OutDir 'ROBOTS.md'
+
+    $txt = ''
+    $md  = "# Robots and Drones`n`n"
+    for ($i = 0; $i -lt $names.Count; $i++) {
+        $n = $names[$i]
+        $txt += ("#{0} {1}`n{2}`n`n" -f ($i + 1), $n, $Bots[$n])
+        # The text fence keeps spacing intact on GitHub
+        $md  += "## $($i + 1). $n`n`n" + '```text' + "`n" + $Bots[$n] + "`n" + '```' + "`n`n"
+    }
+
+    # UTF-8 without BOM so GitHub renders it cleanly
+    $utf8 = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText($txtPath, $txt, $utf8)
+    [System.IO.File]::WriteAllText($mdPath,  $md,  $utf8)
+
+    Write-Host ""
+    Write-Host "Saved: $txtPath" -ForegroundColor Green
+    Write-Host "Saved: $mdPath"  -ForegroundColor Green
+}
